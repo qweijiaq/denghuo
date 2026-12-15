@@ -1,0 +1,5 @@
+denghuo.weijia.asia {
+    reverse_proxy denghuo:4174 {
+        header_up X-Real-IP {remote_host}
+    }
+}

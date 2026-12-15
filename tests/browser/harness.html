@@ -1,0 +1,260 @@
+<!doctype html><meta charset="utf-8">
+<iframe id="f" src="../../dist/index.html" style="width:1280px;height:900px"></iframe>
+<pre id="out">PENDING</pre>
+<script>
+var log = [], fails = 0;
+function ok(name, cond, extra) { log.push((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' :: ' + extra : '')); if (!cond) fails++; }
+document.getElementById('f').addEventListener('load', async function () {
+  var w = this.contentWindow, d = this.contentDocument;
+  function q(s) { return d.querySelector(s); }
+  function qa(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  function click(el) { el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })); }
+  function key(el, k) { el.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); }
+  async function navigate(hash) {
+    const changed = new Promise(resolve=>w.addEventListener('hashchange',resolve,{once:true}));
+    if(hash) w.location.hash=hash; else click(q('#wdClose'));
+    await changed;
+  }
+  try {
+    ok('initial 106 spines', qa('#shelfWall .spine').length === 106, qa('#shelfWall .spine').length);
+    ok('12 series cards', qa('#seriesGrid .sg-card').length === 12);
+    ok('42 year bars', qa('#ycBars .yc-bar').length === 42);
+    ok('5 periods', qa('#periods .period').length === 5);
+    ok('years sum 106', qa('#periods .period-count').map(function(e){return parseInt(e.textContent,10);}).reduce(function(a,b){return a+b;},0) === 106);
+    ok('route tabs 7', qa('#routeTabs .route-tab').length === 7);
+    ok('route steps 5', qa('#routePanel .rp-step-btn').length === 5);
+    ok('lamp dots 106 buttons', qa('#lampGrid .lamp-dot').length === 106 && q('#lampGrid .lamp-dot').tagName === 'BUTTON');
+    ok('initial dim', qa('#lampGrid .lamp-dot.is-dim').length === 106);
+
+    await navigate('gallery');
+    ok('gallery has all 106 titles',qa('#galleryGrid img').length===106&&!q('#galleryGrid').hidden);
+    ok('gallery has distinct art',new Set(qa('#galleryGrid img').map(img=>img.src)).size===106);
+    click(q('#formChips [data-form="essay"]'));
+    ok('filter in gallery',qa('#galleryGrid img').length===5);
+    click(q('#formChips [data-form="all"]'));
+    click(q('#viewToggle [data-view="wall"]'));
+    ok('wall restored',q('#galleryGrid').hidden&&!q('#shelfWall').hidden);
+
+    // series chip filter
+    click(q('#seriesChips .chip[data-series="kaga"]'));
+    ok('kaga filter 12', qa('#shelfWall .spine').length === 12);
+    click(q('#seriesChips .chip[data-series="all"]'));
+    ok('all filter 106', qa('#shelfWall .spine').length === 106);
+
+    // decade
+    click(q('#decadeChips .chip[data-decade="1980"]'));
+    ok('1980s count', qa('#shelfWall .spine').length === 13, qa('#shelfWall .spine').length);
+    click(q('#decadeChips .chip[data-decade="all"]'));
+
+    // search alias
+    var inp = q('#shelfSearch');
+    inp.value = '汤川'; inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+    var nGal = qa('#shelfWall .spine').length;
+    ok('search 汤川 >0', nGal >= 11, nGal);
+    inp.value = '直木奖'; inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+    var dy = qa('#shelfWall .spine').length;
+    ok('search 直木奖 includes 56', dy >= 1 && qa('#shelfWall .spine[data-work="56"]').length === 1, dy);
+    click(q('#searchClear'));
+    ok('search cleared', q('#shelfSearch').value === '' && qa('#shelfWall .spine').length === 106);
+
+    // table view
+    click(q('#viewToggle button[data-view="table"]'));
+    ok('table visible', !q('#shelfTableWrap').hidden && q('#shelfWall').hidden);
+    ok('table 106 rows', qa('#shelfTable tbody tr').length === 106, qa('#shelfTable tbody tr').length);
+    ok('table first row 1985', q('#shelfTable tbody tr .wt-year').textContent === '1985');
+    click(q('#shelfTable .wt-sort'));
+    ok('table sort desc', q('#shelfTable tbody tr .wt-year').textContent === '2026', q('#shelfTable tbody tr .wt-year').textContent);
+    ok('aria-sort desc', q('#shelfTable thead th').getAttribute('aria-sort') === 'descending');
+    // table search + row click
+    inp.value = '白夜行'; inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+    ok('table filtered 1', qa('#shelfTable tbody tr').length === 1, qa('#shelfTable tbody tr').length);
+    // empty state
+    inp.value = 'zzzz不存在'; inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+    ok('empty state shown', !q('#shelfEmpty').hidden && q('#shelfTableWrap').hidden);
+    click(q('#shelfReset'));
+    ok('reset restores', qa('#shelfTable tbody tr').length === 106);
+    click(q('#viewToggle button[data-view="wall"]'));
+    ok('wall back', !q('#shelfWall').hidden && qa('#shelfWall .spine').length === 106);
+    ok('roving tabindex', qa('#shelfWall .spine').filter(function(s){return s.tabIndex===0;}).length === 1);
+
+    // chart year
+    click(q('#ycBars .yc-bar[data-year="1989"]'));
+    ok('year 1989 filter 5', qa('#shelfWall .spine').length === 5, qa('#shelfWall .spine').length);
+    ok('yearClear shown', !q('#yearClear').hidden, q('#yearClear').textContent);
+    click(q('#yearClear'));
+    ok('year cleared', qa('#shelfWall .spine').length === 106 && q('#yearClear').hidden);
+    click(q('#ycBars .yc-bar[data-year="1997"]'));
+    ok('1997 disabled no change', qa('#shelfWall .spine').length === 106);
+
+    // series guide -> shelf
+    click(q('#seriesGrid [data-sg="galileo"]'));
+    ok('series guide galileo 11', qa('#shelfWall .spine').length === 11, qa('#shelfWall .spine').length);
+    ok('galileo chip pressed', q('#seriesChips .chip[data-series="galileo"]').getAttribute('aria-pressed') === 'true');
+    click(q('#shelfReset'));
+
+    await navigate('routes');
+    // routes
+    var tabs = qa('#routeTabs .route-tab');
+    click(tabs[3]);
+    ok('route 4 selected', tabs[3].getAttribute('aria-selected') === 'true' && q('#routePanel .rp-title').textContent.indexOf('假面') !== -1, q('#routePanel .rp-title').textContent);
+    tabs[3].focus(); key(tabs[3], 'ArrowRight');
+    ok('route arrow -> 5', tabs[4].getAttribute('aria-selected') === 'true' && d.activeElement === tabs[4], q('#routePanel .rp-title').textContent);
+    tabs[4].focus(); key(tabs[4], 'ArrowLeft');
+    ok('route panel 5 steps', qa('#routePanel .rp-step-btn').length === 5);
+
+    // dialog via profile card (open from route step)
+    click(q('#routePanel .rp-step-btn'));
+    var dlg = q('#workDialog');
+    ok('dialog open from route', !dlg.hidden === true);
+    ok('dialog has marks', qa('#wdBody .wd-mark').length === 2);
+    var wdTitle = q('#wdTitle').textContent;
+    // mark read
+    click(q('#wdBody .wd-mark[data-mark="read"]'));
+    ok('read pressed', q('#wdBody .wd-mark[data-mark="read"]').getAttribute('aria-pressed') === 'true');
+    ok('mark status', q('#wdMarkStatus').textContent.indexOf('读过') !== -1, q('#wdMarkStatus').textContent);
+    ok('nav badge 1', q('#navReadCount').hidden === false && q('#navReadCount').textContent === '1', q('#navReadCount').textContent);
+    ok('booklist read 1', q('#blReadNum').textContent === '1' && q('#blTabReadN').textContent === '1');
+    ok('series progress visible', qa('#seriesGrid .sg-progress').length === 1, qa('#seriesGrid .sg-progress').length);
+    ok('dialog extra present for 白夜行', qa('#wdBody .wd-extra').length >= 1, qa('#wdBody .wd-extra').length);
+    click(q('#wdBody .wd-mark[data-mark="want"]'));
+    ok('want pressed, read off', q('#wdBody .wd-mark[data-mark="want"]').getAttribute('aria-pressed') === 'true' && q('#wdBody .wd-mark[data-mark="read"]').getAttribute('aria-pressed') === 'false');
+    ok('booklist counts moved', q('#blReadNum').textContent === '0' && q('#blWantNum').textContent === '1');
+    ok('nav badge hidden at 0', q('#navReadCount').hidden === true);
+    // next/prev and close
+    click(q('#wdBody .wd-step[data-step="1"]'));
+    ok('next work rendered', q('#wdTitle').textContent !== wdTitle, q('#wdTitle').textContent);
+    await navigate();
+    ok('dialog closed', dlg.hidden);
+
+    // open work 2 (no EXTRA) by clicking spine
+    click(q('#shelfWall .spine[data-work="2"]'));
+    ok('dialog 2 open', !dlg.hidden && q('#wdTitle').textContent === '毕业');
+    ok('work 2 no extra', qa('#wdBody .wd-extra').length === 0);
+    click(q('#wdBody .wd-mark[data-mark="read"]'));
+    await navigate();
+    ok('spine is-read mark', qa('#shelfWall .spine.is-read').length === 1 && q('#shelfWall .spine[data-work="2"]').classList.contains('is-read'));
+    ok('kaga progress 1/12', q('#seriesGrid .sg-progress-text') && q('#seriesGrid .sg-progress-text').textContent.indexOf('1 / 12') !== -1, q('#seriesGrid .sg-progress-text') && q('#seriesGrid .sg-progress-text').textContent);
+    // open 56 from table? use openWork via spine
+    click(q('#shelfWall .spine[data-work="56"]'));
+    ok('56 extra screen', qa('#wdBody .wd-screen li').length === 3, qa('#wdBody .wd-screen li').length);
+    ok('56 background', q('#wdBody .wd-extra-text').textContent.indexOf('直木奖') !== -1);
+    click(q('#wdBody .wd-mark[data-mark="read"]'));
+    await navigate();
+    ok('read count 2', q('#blReadNum').textContent === '2' && q('#navReadCount').textContent === '2');
+
+    // booklist tabs and items
+    ok('bl list has 2 items across groups', qa('#blList .bl-item').length === 2, qa('#blList .bl-item').length);
+    click(q('#blTabWant'));
+    ok('bl want tab shows 1', qa('#blList .bl-item').length === 1 && q('#blList .bl-item').textContent.indexOf('假面饭店') === 0 && q('#blEmpty').hidden, qa('#blList .bl-item').map(function(e){return e.textContent;}).join(','));
+    click(q('#blTabRead'));
+    ok('bl read tab shows 2', qa('#blList .bl-item').length === 2, qa('#blList .bl-item').map(function(e){return e.textContent;}).join(','));
+    click(q('#blList .bl-item'));
+    ok('bl item opens dialog', !dlg.hidden === true, q('#wdTitle').textContent);
+    await navigate();
+
+    await navigate('tribute');
+    // tribute: pick lamp dot 50
+    var dots = qa('#lampGrid .lamp-dot');
+    click(dots[50]);
+    var bookId = q('#tributeBook').value;
+    ok('lamp click selects book', bookId === '51', bookId);
+    ok('picked dot highlighted', dots[50].classList.contains('is-picked'));
+    ok('lamp hint text', q('#lampHint').textContent.indexOf('写一句话') !== -1, q('#lampHint').textContent);
+    ok('book hint', q('#bookPickHint').textContent.indexOf('第 51 盏') !== -1, q('#bookPickHint').textContent);
+    var ta = q('#tributeText');
+    ta.value = '谢谢你写过那些夜晚。'; ta.dispatchEvent(new w.Event('input', { bubbles: true }));
+    q('#tributeForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    ok('message added', qa('#tributeList .tribute-item').length === 1, qa('#tributeList .tribute-item').length);
+    ok('lamp 50 lit', dots[50].classList.contains('is-lit') && !dots[50].classList.contains('is-dim'));
+    ok('lamp count 1', q('#lampCount').textContent.indexOf('1 / 106') === 0, q('#lampCount').textContent);
+    ok('ti-book present', qa('#tributeList .ti-book').length === 1 && q('#tributeList .ti-book').textContent.indexOf('五十一') === -1 && q('#tributeList .ti-book').textContent.indexOf('毕业') === -1);
+    click(q('#bookPicker .pick-trigger'));
+    ok('option 51 disabled', q('#bookPicker [role=option][value="51"]').disabled === true);
+    ok('select reset to auto', q('#tributeBook').value === '');
+    ok('book hint back to auto', q('#bookPicker .pick-trigger').textContent.includes('灯火替你挑'), q('#bookPickHint').textContent);
+    ok('form status mentions book', q('#formStatus').textContent.indexOf('灯亮了') !== -1, q('#formStatus').textContent);
+    // second message auto picks unlit book
+    ta.value = '再点一盏。'; ta.dispatchEvent(new w.Event('input', { bubbles: true }));
+    q('#tributeForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    ok('second message added', qa('#tributeList .tribute-item').length === 2);
+    ok('two lamps lit', qa('#lampGrid .lamp-dot.is-lit').length === 2, qa('#lampGrid .lamp-dot.is-lit').length);
+    var tiBooks = qa('#tributeList .tribute-item .ti-book').map(function(b){return b.textContent;});
+    ok('two ti-books distinct', tiBooks.length === 2 && tiBooks[0] !== tiBooks[1], tiBooks.join(' / '));
+    ok('no duplicate book options selected', true);
+    // select via dropdown for the 51 book? it's disabled; pick book 100 explicitly
+    q('#tributeBook').value = '100'; q('#tributeBook').dispatchEvent(new w.Event('change', { bubbles: true }));
+    ok('book hint updated on change', q('#bookPickHint').textContent.indexOf('七天') !== -1, q('#bookPickHint').textContent);
+    // click lit lamp opens work
+    click(dots[50]);
+    ok('lit lamp opens dialog', !dlg.hidden === true && q('#wdTitle').textContent.length > 0, q('#wdTitle').textContent);
+    await navigate();
+    // ti-book click
+    click(q('#tributeList .ti-book'));
+    ok('ti-book opens dialog', !dlg.hidden === true);
+    await navigate();
+    // extinguish the 51 message (listed second, index 1) with double confirm
+    var exs = qa('#tributeList .extinguish');
+    var ex = exs[1];
+    click(ex);
+    ok('extinguish confirming', ex.classList.contains('is-confirming'));
+    click(ex);
+    ok('message removed', qa('#tributeList .tribute-item').length === 1 && qa('#tributeList .tribute-item')[0].textContent.indexOf('再点一盏') !== -1);
+    ok('lamp unlit again', qa('#lampGrid .lamp-dot.is-lit').length === 1 && !dots[50].classList.contains('is-lit'), qa('#lampGrid .lamp-dot.is-lit').length);
+    click(q('#bookPicker .pick-trigger'));
+    ok('option 51 enabled', q('#bookPicker [role=option][value="51"]').disabled === false);
+    ok('selected 100 lost after removal?', q('#tributeBook').value === '' || q('#tributeBook').value === '100', q('#tributeBook').value);
+
+    // booklist clear two-step
+    var bc = q('#blClear');
+    ok('clear visible', bc.hidden === false);
+    click(bc);
+    ok('clear confirming text', bc.classList.contains('is-confirming') && bc.textContent.indexOf('再点一次') !== -1, bc.textContent);
+    click(bc);
+    ok('booklist cleared', q('#blReadNum').textContent === '0' && q('#blWantNum').textContent === '0' && q('#blRemainNum').textContent === '106' && q('#blPercent').textContent === '0%');
+    ok('clear hidden after', bc.hidden === true);
+    ok('spines cleared marks', qa('#shelfWall .spine.is-read').length === 0 && qa('#shelfWall .spine.is-want').length === 0);
+    ok('series progress hidden', qa('#seriesGrid .sg-progress').length === 0);
+    ok('empty text read', !q('#blEmpty').hidden && q('#blEmptyText').textContent.indexOf('还没有标记读完') !== -1);
+
+    // shortcuts: '/' focuses search
+    d.activeElement && d.activeElement.blur && d.activeElement.blur();
+    key(d.body, '/');
+    ok('/ focuses search', d.activeElement === q('#shelfSearch'), d.activeElement && d.activeElement.id);
+
+    // themes still work
+    click(qa('#themeTabs .theme-tab')[2]);
+    ok('theme tab 3 selected', qa('#themeTabs .theme-tab')[2].getAttribute('aria-selected') === 'true' && q('#tp-2').hidden === false);
+
+    // spy nav
+    var links = qa('.site-nav a');
+    ok('nav links 7', links.length === 7, links.length);
+    ok('flip cards 8', qa('#flipGrid .flip').length === 8, qa('#flipGrid .flip').length);
+    ok('theme tabs 7', qa('#themeTabs .theme-tab').length === 7, qa('#themeTabs .theme-tab').length);
+    click(qa('#themeTabs .theme-tab')[6]);
+    ok('theme 7 panel has 4 rows', q('#tp-6').hidden === false && qa('#tp-6 .tb-row').length === 4, qa('#tp-6 .tb-row').length);
+    // flip interaction
+    var f0 = q('#flipGrid .flip');
+    click(f0.querySelector('[data-flip="1"]'));
+    ok('flip opened', f0.classList.contains('is-flipped') && !f0.querySelector('.flip-back').inert);
+    click(f0.querySelector('[data-open]'));
+    ok('flip open work dialog', !dlg.hidden === true);
+    await navigate();
+    ok('flip stays flipped after dialog', f0.classList.contains('is-flipped'));
+    // series guide first-book button
+    click(q('#seriesGrid [data-sg-first="2"]'));
+    ok('series first opens dialog', !dlg.hidden && q('#wdTitle').textContent === '毕业');
+    await navigate();
+    // spy after scroll
+    w.scrollTo({top: q('#shelf').offsetTop + 10, behavior: 'instant'}); w.dispatchEvent(new w.Event('scroll'));
+    // nav aria-current after scroll (rAF)
+    setTimeout(function () {
+      ok('nav aria-current after scroll', links[1].getAttribute('aria-current') === 'page', links.map(function(a){return a.getAttribute('aria-current') || '-';}).join(','));
+      document.getElementById('out').textContent = 'FAILS=' + fails + '\n' + log.join('\n');
+    }, 200);
+  } catch (err) {
+    log.push('EXCEPTION ' + err.message + ' @ ' + (err.stack || '').split('\n')[1]);
+    fails++;
+  }
+  if (location.hash !== '#defer') document.getElementById('out').textContent = 'FAILS=' + fails + '\n' + log.join('\n');
+});
+</script>

@@ -1,0 +1,12 @@
+/* ————— footer ————— */
+.site-footer { background: var(--night-900); border-top: 1px solid var(--line); padding: 42px 0 34px; color: var(--paper-faint); font-size: 12.5px; line-height: 1.9; }
+.footer-inner { display: grid; gap: 16px; }
+.footer-brand { display: flex; align-items: center; gap: 9px; color: var(--paper-dim); font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: .14em; }
+.footer-brand .brand-mark { width: 20px; height: 20px; }
+.footer-note { max-width: 68em; margin: 0; }
+.footer-note strong { color: var(--paper-dim); font-weight: 600; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding-top: 10px; border-top: 1px solid var(--line); }
+.footer-meta p { margin: 0; }
+.to-top { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; color: var(--paper-dim); text-decoration: none; letter-spacing: .06em; }
+.to-top > .od-icon { --od-icon-size: 15px; }
+@media (hover: hover) { .to-top:hover { color: var(--lamp-soft); } }

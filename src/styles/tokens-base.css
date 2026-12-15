@@ -1,0 +1,94 @@
+/* ————————————————————————————————
+   灯火 · 东野圭吾的 106 个谜
+   Tokens
+   ———————————————————————————————— */
+:root {
+  --night-900: #070c14;
+  --night-800: #0b1320;
+  --night-700: #101b2c;
+  --panel: #132033;
+  --panel-2: #18273d;
+  --line: rgba(243, 234, 216, .12);
+  --line-strong: rgba(243, 234, 216, .24);
+  --paper: #f3ead8;
+  --paper-dim: #c9bfab;
+  --paper-faint: #a39b8d;
+  --lamp: #f4c15d;
+  --lamp-soft: #f8d98f;
+  --lamp-ink: #1a1206;
+  --teal: #84c4b8;
+  --rose: #e0a0a0;
+  --error: #ffb4a6;
+  --success: #a8d8a0;
+  --wood: #2a1d16;
+  --wood-2: #3a281d;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
+  --jp-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Songti SC", "Noto Serif CJK JP", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  --wrap: 1180px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --head-h: 60px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night-800);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+html.dialog-open, html.dialog-open body { overflow: hidden; }
+img, svg { max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--lamp); color: var(--lamp-ink); }
+[inert] { pointer-events: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed; top: 10px; left: 10px; z-index: 200;
+  padding: 12px 18px; min-height: 44px;
+  background: var(--lamp); color: var(--lamp-ink);
+  font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 3px;
+  transform: translateY(-200%);
+  transition: transform .2s var(--ease);
+}
+.skip-link:focus { transform: none; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.section { position: relative; padding: clamp(72px, 9vw, 124px) 0; }
+.sec-head { max-width: 780px; margin-bottom: clamp(30px, 4.2vw, 52px); }
+.sec-index {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .22em;
+  color: var(--lamp); text-transform: uppercase;
+}
+.sec-index::before { content: ""; width: 28px; height: 1px; background: var(--lamp); opacity: .7; flex: none; }
+.sec-title {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(30px, 4.3vw, 46px); line-height: 1.28; letter-spacing: .03em;
+  margin-top: 14px;
+}
+.sec-lead { margin-top: 16px; color: var(--paper-dim); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.95; max-width: 48em; }
+
+/* reveal (JS adds .js; if JS never runs, everything stays visible) */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }

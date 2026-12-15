@@ -1,0 +1,17 @@
+/* ————— motion preferences ————— */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .flip-inner { transition: none !important; }
+  .spine:hover { transform: none; }
+  .lamp-dot::before { animation: none !important; opacity: .82; }
+  .lamp-dot.is-dim::before { opacity: .55; }
+}
+.lamp-wall .lamp-dot.is-dim::before { animation: none; box-shadow: none; }
+.wd-chip.is-award { color: var(--lamp-soft); border-color: rgba(244, 193, 93, .45); background: rgba(244, 193, 93, .08); }

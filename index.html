@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯火 · 东野圭吾的 106 个谜</title>
+<meta name="description" content="灯火：一间深夜不熄灯的书店，献给东野圭吾与他的 106 部著作。书架与书目表、12 个系列导览、7 条入门路线、谜面与人心、年表与创作分期、我的书单，以及一盏为你留的灯。">
+<meta name="theme-color" content="#0b1320">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1320'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f4c15d'/%3E%3C/svg%3E">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到正文</a>
+<noscript>
+  <p style="margin:0;padding:14px 20px;background:#f4c15d;color:#1a1206;font-size:14px;line-height:1.7;text-align:center">这间书店需要 JavaScript 才能摆出书架、翻动谜面与点亮台灯。请启用后刷新页面。</p>
+</noscript>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="灯火 · 回到页首">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2v5" stroke="#f4c15d" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+        <path d="M10 8h12l4 6H6l4-6Z" fill="#f4c15d"/>
+        <circle cx="16" cy="19" r="3.6" fill="#f8d98f"/>
+        <circle cx="16" cy="19" r="7.5" fill="none" stroke="#f4c15d" stroke-opacity=".35"/>
+        <path d="M9 29h14" stroke="#f4c15d" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span class="brand-name">灯火</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#top">首页</a><a href="#shelf">藏书</a><a href="#routes">寻书</a><a href="#moments">故事</a><a href="#years">生平</a>
+      <a href="#tribute">献灯</a><a href="#booklist"><svg class="od-icon" aria-hidden="true"><use href="#i-book"/></svg>我的书架<span class="nav-badge" id="navReadCount" hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="home">
+    <div class="hero">
+      <div class="wrap">
+        <h1>灯火</h1>
+        <p class="dedication">纪念东野圭吾先生</p>
+        <p class="dates">1958. 02. 04　—　2026. 07. 23</p>
+        <p class="letter">书店已经打烊了。<br>但我们想为您，留一盏灯。</p>
+        <a class="btn btn-primary" href="#shelf">走进书店 <svg class="od-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="light-link" href="#tribute"><svg class="od-icon" aria-hidden="true"><use href="#i-flame"/></svg>为他点灯</a>
+      </div>
+    </div>
+    <div class="wrap featured">
+      <div class="row"><h2>灯下重读</h2><div class="gallery-links"><button id="reshuffle"><svg class="od-icon" aria-hidden="true"><use href="#i-shuffle"/></svg>换一组</button><a href="#gallery">全部 106 幅</a></div></div>
+      <div id="pictures" aria-live="polite"></div>
+      <section tabindex="-1" id="readerDesk" aria-label="读者记忆"></section>
+    </div>
+  </section>
+
+  <section hidden class="section shelf" id="shelf" aria-labelledby="shelfTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="shelfTitle">藏书</h2>
+        <p class="sec-lead">1985 — 2026　共 106 部著作，含 75 部长篇、26 部短篇集与 5 部随笔。</p>
+      </div>
+      <div class="shelf-controls reveal" aria-label="筛选书架">
+        <button class="tool-btn" id="filters" aria-expanded="false" aria-controls="filterPanel">筛选藏书</button>
+        <div id="filterPanel" hidden>
+        <div class="filter-group" role="group" aria-labelledby="fSeriesLabel">
+          <span class="filter-label" id="fSeriesLabel">系列</span>
+          <div class="chips od-rail" id="seriesChips"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="fFormLabel">
+          <span class="filter-label" id="fFormLabel">体裁</span>
+          <div class="chips od-rail" id="formChips"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="fAwardLabel">
+          <span class="filter-label" id="fAwardLabel">奖项</span>
+          <div class="chips od-rail" id="awardChips"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="fDecadeLabel">
+          <span class="filter-label" id="fDecadeLabel">年代</span>
+          <div class="chips od-rail" id="decadeChips"></div>
+        </div>
+        </div><div class="shelf-tools">
+          <div class="search">
+            <label for="shelfSearch">检索<span class="kbd" aria-hidden="true">/</span></label>
+            <div class="search-box">
+              <svg class="od-icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="shelfSearch" type="text" placeholder="书名、系列、奖项或年份" autocomplete="off" spellcheck="false" enterkeyhint="search">
+              <button class="search-clear" id="searchClear" type="button" aria-label="清空检索" hidden>
+                <svg class="od-icon" aria-hidden="true" style="--od-icon-size:18px"><use href="#i-x"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <button class="switch" id="novelSwitch" type="button" role="switch" aria-checked="false">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>只看小说</span>
+            </button>
+            <button class="tool-btn" id="randomPick" type="button" aria-label="在当前筛选结果里随手抽一本">
+              <svg class="od-icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+              <span>随手抽一本</span>
+            </button>
+            <div class="view-toggle" id="viewToggle" role="group" aria-label="书架视图">
+              <button type="button" data-view="gallery" aria-pressed="false">画廊</button>
+              <button type="button" data-view="wall" aria-pressed="true">书脊墙</button>
+              <button type="button" data-view="table" aria-pressed="false">书目表</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shelf-summary reveal">
+        <div class="shelf-summary-left">
+          <p class="shelf-count" id="shelfCount" aria-live="polite">正在陈列全部 106 部 · 1985—2026</p>
+          <button class="year-clear" id="yearClear" type="button" hidden>取消只看某一年</button>
+        </div>
+        <p class="legend" aria-label="图例">
+          <span class="legend-item"><span class="swatch" style="background:#20304c"></span>长篇</span>
+          <span class="legend-item"><span class="swatch" style="background:#1b3b40"></span>短篇集</span>
+          <span class="legend-item"><span class="swatch" style="background:#4a3a22"></span>随笔</span>
+          <span class="legend-item">徽记 = 系列</span>
+          <span class="legend-item"><span class="legend-mark is-read"></span>读过</span>
+          <span class="legend-item"><span class="legend-mark is-want"></span>想读</span>
+        </p>
+      </div>
+      <div id="galleryGrid" hidden></div>
+      <div class="shelf-wall reveal" id="shelfWall" role="list" aria-label="全部著作"></div>
+      <div class="table-wrap" id="shelfTableWrap" hidden>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="书目表，可左右滑动查看">
+          <table class="work-table" id="shelfTable">
+            <caption class="sr-only">全部著作书目表，默认按出版年份正序排列，可切换为倒序</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-hint">左右滑动可查看完整表格；点书名打开作品卡。</p>
+      </div>
+      <div class="shelf-empty" id="shelfEmpty" hidden>
+        <h3>这一格书架是空的</h3>
+        <p id="shelfEmptyText">没有找到同时符合这些条件的作品。试着换一个关键词，或者把筛选放宽一些。</p>
+        <button class="btn btn-ghost btn-sm" type="button" id="shelfReset">清除全部筛选</button>
+      </div>
+    </div>
+  </section>
+
+  <section hidden class="section routes-sec" id="routes" aria-labelledby="routesTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="routesTitle">今晚，想读一个怎样的故事？</h2>
+        <div id="moods" class="choices"></div>
+        <p class="sec-lead"><a href="#series">按系列阅读</a>　或从下面的七条路线出发。</p>
+      </div>
+      <div class="routes reveal">
+        <div class="route-tabs" role="tablist" aria-label="入门路线" id="routeTabs"></div>
+        <div class="route-panel" id="routePanel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section hidden class="section series-sec" id="series" aria-labelledby="seriesTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">02 · 系列导览</p>
+        <h2 class="sec-title" id="seriesTitle">十二个入口，顺着人物读下去</h2>
+        <p class="sec-lead">汤川学、加贺恭一郎、新田浩介与山岸尚美……东野圭吾写出了十一个系列，再加上五十七部独立作品。每张卡片写着这个系列的主角、它究竟在写什么、按什么顺序读；点「看全部」可以直接把书架筛到那个系列，标记过「读过」的书也会在这里记下进度。</p>
+      </div>
+      <div class="sg-grid reveal" id="seriesGrid"></div>
+    </div>
+  </section>
+
+  <section hidden class="section moments" id="moments" aria-labelledby="momentsTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="momentsTitle">在故事里相遇</h2>
+      </div>
+      <div id="places"></div>
+      <div id="people"></div>
+      <div class="stop reveal" id="stop-mystery">
+        <div class="stop-head">
+          <span class="stop-eyebrow">猜书</span>
+          <h3 class="stop-title">先看谜面，再翻书</h3>
+          <p class="stop-lead">下面八张卡片，正面是八部作品的“谜面”——我们刻意不写书名，也不剧透谜底。猜到了，或者猜不到，都可以翻过来看看它是谁。</p>
+        </div>
+        <div class="flip-grid" id="flipGrid"></div>
+      </div>
+
+      <div class="stop reveal" id="stop-heart">
+        <div class="stop-head">
+          <span class="stop-eyebrow">主题</span>
+          <h3 class="stop-title">同一个作家，七种人心</h3>
+          <p class="stop-lead">东野圭吾写的从来不只是“谁干的”。七十五部长篇、二十六部短篇集里，反复出现的是这几样东西：罪、家、光、孤独、谎言，还有机关算尽的谜、无从选择的命。挑一个词，看看它通向哪些书。</p>
+        </div>
+        <div class="themes">
+          <div class="theme-tabs od-rail" role="tablist" aria-label="七种人心" id="themeTabs"></div>
+          <div id="themePanels"></div>
+        </div>
+      </div>
+
+      </div></section>
+  <section hidden id="years" class="section"><div class="wrap">
+      <div class="reveal" id="stop-years">
+        <div class="stop-head">
+          <span class="stop-eyebrow">东野圭吾　1958 — 2026</span>
+          <h3 class="stop-title">四十一年的年表</h3>
+          <p class="stop-lead">1958 年，东野圭吾出生在大阪。做工程师时，他利用下班后的时间写小说。1985 年，《放学后》获得江户川乱步奖，他由此出道。</p>
+        </div>
+        <img loading="lazy" class="work-art" src="./art/1.webp" alt="黄昏的教室，向出道作《放学后》致意">
+        <p class="bio">1999 年，《秘密》获得日本推理作家协会奖。七年后，《嫌疑人X的献身》为他赢得了直木奖。此后，读者又跟着他走进人形町、浪矢杂货店和一棵古老樟树的树荫里。</p>
+        <p class="bio">2026 年 7 月 23 日，东野圭吾先生去世，享年 68 岁。8 月 5 日，他的第 106 部著作《永远的记忆》出版。<a href="https://www.kadokawa.co.jp/topics/17404/">出版社讣告</a></p>
+        <div class="years-chart" aria-labelledby="ycTitle">
+          <div class="yc-head">
+            <h4 class="yc-title" id="ycTitle">每年出版数量</h4>
+            <p class="yc-sub">1985—2026 · 点按有书的年份，在书架里看那一年</p>
+          </div>
+          <div class="yc-scroll" tabindex="0" role="group" aria-label="1985 至 2026 年每年出版数量柱状图，可用左右方向键切换年份并按回车筛选书架">
+            <div class="yc-bars" id="ycBars"></div>
+          </div>
+          <p class="yc-note" id="ycNote"></p>
+        </div>
+        <ol class="periods" id="periods" aria-label="五个创作分期，本站归纳"></ol>
+        <p class="period-note">以上五个分期是本站为便于阅读所做的归纳，并非官方或学界的定论。</p>
+        <ol class="timeline" id="timeline"></ol>
+        <p class="invitation">他的故事写完了。<br>我们的阅读还会继续。<br><a href="#tribute">为他留一盏灯</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section hidden class="section booklist" id="booklist" aria-labelledby="booklistTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="reader-tools"><button id="showTransfer" aria-expanded="false" aria-controls="transfer">传书单</button><button id="showArchive" aria-expanded="false" aria-controls="archive">备份与恢复</button><button id="showAlbum" aria-expanded="false" aria-controls="album">我的纪念册</button></div>
+        <div id="transfer" hidden></div><div id="archive" hidden></div><div id="album" hidden></div>
+        <div id="memory"></div>
+        <section id="savedMemories" hidden></section>
+        <div hidden><h3 class="story-title">写过笔记的书</h3><div id="notes" class="choices"></div></div>
+        <p class="invitation" hidden id="finished">从《放学后》到《永远的记忆》，你走完了这整排书架。<br>谢谢你，为每一本书都留过一晚。</p>
+        <h2 class="sec-title" id="booklistTitle">读过的，和想读的</h2>
+        <p class="sec-lead">在任意一张作品卡里点一下「读过」或「想读」，这里会替你收好。书脊墙上，读过的书脊会亮起一点暖光，想读的书脊会多出一圈细线。默认保存在这个浏览器里。换设备时，可以用「传书单」合并阅读进度。</p>
+      </div>
+      <div class="bl-panel reveal">
+        <div class="bl-stats">
+          <div class="bl-stat is-read"><span class="bl-num" id="blReadNum">0</span><span class="bl-cap">已读 · 共 106 部</span></div>
+          <div class="bl-stat"><span class="bl-num" id="blWantNum">0</span><span class="bl-cap">想读</span></div>
+          <div class="bl-stat"><span class="bl-num" id="blRemainNum">106</span><span class="bl-cap">还没读</span></div>
+          <div class="bl-stat"><span class="bl-num" id="blPercent">0%</span><span class="bl-cap">读完进度</span></div>
+        </div>
+        <div class="bl-progress" id="blProgress" role="progressbar" aria-valuemin="0" aria-valuemax="106" aria-valuenow="0" aria-label="已读进度"><span id="blBar"></span></div>
+        <div class="bl-tools">
+          <div class="bl-tabs" role="group" aria-label="书单分类">
+            <button class="bl-tab" type="button" data-bl="read" aria-pressed="true" id="blTabRead">已读<span class="bl-n" id="blTabReadN">0</span></button>
+            <button class="bl-tab" type="button" data-bl="want" aria-pressed="false" id="blTabWant">想读<span class="bl-n" id="blTabWantN">0</span></button>
+          </div>
+          <button class="bl-clear" id="blClear" type="button" hidden>清空书单</button>
+        </div>
+        <div class="bl-list" id="blList"></div>
+        <div class="bl-empty" id="blEmpty" hidden>
+          <p id="blEmptyText">还没有标记读完的书。打开任意一张作品卡，点一下“读过”，它就会出现在这里。</p>
+        </div>
+        <p class="bl-note" id="blNote">清除浏览器数据前，请先在「备份与恢复」里下载私人档案。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="admin" hidden><div class="wrap" id="review"></div></section>
+  <section hidden class="section tribute" id="tribute" aria-labelledby="tributeTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="tributeTitle">为他留一盏灯</h2>
+        <p class="sec-lead">每扇亮起的窗里，都有一位读者的记忆。</p>
+      </div>
+      <p id="publicStats" hidden></p><div id="city"></div>
+      <div id="voices" aria-live="polite"></div>
+      <div class="tribute-grid">
+        <div class="lamp-wall reveal" aria-labelledby="lampWallTitle">
+          <div class="lamp-wall-head">
+            <h3 class="lamp-wall-title" id="lampWallTitle">我的灯</h3>
+            <span class="lamp-wall-count" id="lampCount">0 / 106 盏已点亮</span>
+          </div>
+          <div class="lamp-grid" id="lampGrid" role="group" aria-label="106 盏灯组成的灯墙，对应 106 部著作，已点亮 0 盏"></div>
+          <p class="lamp-wall-note">每一盏灯，对应一部著作。点亮的灯，点一下就能翻开那本书；还没亮的灯，点一下可以先把这盏灯留给它。这面灯墙保存在本机。只有主动投稿的留言才会送审。</p>
+        </div>
+        <form class="tribute-panel reveal" id="tributeForm" novalidate>
+          <h3 class="tribute-h">写一句话，点亮一盏灯</h3>
+          <p class="tribute-hint">可以是一句告别，一本你最想推荐的书，或者短短两个字。选一本想把灯留给它的书，也可以让灯火替你挑。默认只在本机保存。</p>
+          <div class="field">
+            <label class="field-label" for="tributeText"><span>想说的话</span><span class="counter" id="textCounter">0 / 60</span></label>
+            <textarea id="tributeText" name="text" rows="3" maxlength="60" placeholder="谢谢你写过那些夜晚。" aria-describedby="textError" required></textarea>
+            <p class="field-error" id="textError" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="tributeName"><span>署名（可留空）</span><span class="counter" id="nameCounter">0 / 16</span></label>
+            <input id="tributeName" name="name" type="text" maxlength="16" placeholder="一位读者" autocomplete="nickname">
+          </div>
+          <div class="field">
+            <label class="field-label" id="bookLabel"><span>把这盏灯留给哪一本（可选）</span><span class="counter book-hint" id="bookPickHint">灯火替你挑</span></label>
+            <input type="hidden" id="tributeBook" name="book"><div id="bookPicker"></div>
+          </div>
+          <p class="lamp-hint" id="lampHint" role="status" aria-live="polite"></p>
+          <button type="button" class="switch" role="switch" aria-checked="false" id="share"><span class="switch-track"></span>同时投稿到公共灯墙</button>
+          <p class="tribute-hint" id="consent" hidden>书名、署名与留言将提交审核，通过后会显示在公共灯墙和作品页。请不要透露谜底。请勿填写个人联系方式。投稿后请保留本机记录，可在「本机点亮的灯」撤回。撤回后备份副本会随轮换清除。</p>
+          <div class="tribute-actions">
+            <button class="btn btn-primary" type="submit" id="tributeSubmit">
+              <svg class="od-icon" aria-hidden="true"><use href="#i-flame"/></svg>
+              <span id="tributeSubmitLabel">点亮一盏灯</span>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+          <p class="storage-note" id="storageNote" hidden>这个浏览器无法保存留言（可能开启了隐私模式）。你写下的话只会显示到刷新或关闭页面为止。</p>
+        </form>
+      </div>
+      <div class="tribute-readers reveal">
+        <div class="readers-head">
+          <h3 class="readers-title" id="readersTitle">本机点亮的灯</h3>
+          <span class="readers-count" id="readersCount">共 0 盏 · 只有你能看到</span>
+        </div>
+        <div class="tribute-list" id="tributeList"></div>
+        <div class="tribute-empty" id="tributeEmpty">
+          <span class="tribute-empty-lamp" aria-hidden="true"></span>
+          <p>这里还暗着。写下第一句话，点亮这间屋子里的第一盏灯。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<section hidden class="work-dialog" id="workDialog" aria-labelledby="wdTitle">
+  <div class="wd-bar">
+    <span class="wd-bar-label" id="wdBarLabel">作品卡</span>
+    <button class="wd-close" id="wdClose" type="button" aria-label="关闭作品卡">
+      <svg class="od-icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="wd-body od-scroll" id="wdBody"></div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2v5" stroke="#f4c15d" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+          <path d="M10 8h12l4 6H6l4-6Z" fill="#f4c15d"/>
+          <circle cx="16" cy="19" r="3.6" fill="#f8d98f"/>
+          <circle cx="16" cy="19" r="7.5" fill="none" stroke="#f4c15d" stroke-opacity=".35"/>
+          <path d="M9 29h14" stroke="#f4c15d" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span>灯火 · 东野圭吾的 106 个谜</span>
+      </div>
+      <p class="footer-note">读者自建的非官方纪念站。书目参考<a href="https://www.kodansha.co.jp/notices/721">讲谈社公告</a>，中文书名采用常见译名或暂译。谜面与配图为本站创作。书单与私人留言保存在本机，仅主动投稿的内容会提交审核。传书单时仅临时中转加密的阅读进度。</p>
+      <div class="footer-meta">
+        <p>书目数据截至 2026 年 8 月 · 1985—2026 · 共 106 部</p>
+        <a class="to-top" href="#top"><svg class="od-icon" aria-hidden="true"><use href="#i-up"/></svg>回到灯下</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.7 3.3 4.2 4.8 4.2 9a4.2 4.2 0 0 1-8.4 0c0-1.8.8-3.1 1.8-4.2.2 1.3 1 2 1.8 2.5C11.3 8 11.1 5.3 12 3Z"/><path d="M8.5 21h7"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v8"/><path d="M7.2 6.6a7 7 0 1 0 9.6 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4.2L5.5 20V5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3.2c4.3 0 5.3 10 9.6 10H20"/><path d="m17 14 3 3-3 3"/><path d="M4 17h3.2c1.5 0 2.6-1.1 3.5-2.6"/><path d="M13.6 9.1C14.5 7.8 15.5 7 17 7h3"/><path d="m17 4 3 3-3 3"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+</body>
+</html>

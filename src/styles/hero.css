@@ -1,0 +1,35 @@
+.hero {
+  display:grid;align-items:center; min-height:clamp(555px,46vw,850px);
+  background:linear-gradient(transparent 83%,var(--night-800)),url('/art/shop.webp') center/cover;
+}
+.hero .wrap {width:100%;padding-block:48px 68px;font-family:var(--serif)}
+.hero h1 {font-size:clamp(84px,8vw,146px);line-height:1.15;font-weight:500;letter-spacing:.16em;margin-left:-.05em}
+.dedication {font-size:clamp(20px,1.65vw,29px);letter-spacing:.22em;color:#f5d59e;margin:16px 0 6px}
+.dates {font:13px/2 var(--mono);letter-spacing:.08em;color:#c6bfb6}
+.letter {margin:clamp(22px,2vw,40px) 0;font-size:clamp(18px,1.36vw,22px);letter-spacing:.09em;line-height:2}
+.hero .btn {background:#f1c783;border:none;gap:20px;font-weight:500}
+.light-link,.row button,.row a {display:inline-flex;align-items:center;gap:9px;text-decoration:none;min-height:44px;font:15px var(--sans)}
+.light-link {margin-left:30px;color:#f8e3bd}
+.light-link svg {color:#edbc71}
+.light-link:hover,.row button:hover,.invitation a:hover {color:white}
+.featured {padding-top:24px}
+.row {display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.row h2,.story-title {font:600 clamp(24px,2vw,34px)/1.45 var(--serif);letter-spacing:.08em}
+.row button {color:var(--paper-dim);font-size:14px}
+#pictures {display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+#pictures button {text-align:left}
+#pictures img {width:100%;aspect-ratio:2;object-fit:cover;display:block;border-radius:4px;transition:filter .3s}
+#pictures button:hover img {filter:brightness(1.2)}
+#pictures strong {display:block;font:600 22px var(--serif);letter-spacing:.05em;margin:16px 0 9px}
+#pictures span {color:var(--paper-dim);font-size:14px}
+.invitation {text-align:center;margin:100px 0;font:22px/2 var(--serif)}
+.invitation a {color:var(--lamp-soft);font-size:16px;text-underline-offset:7px}
+@media(max-width:760px){
+  .hero {background:linear-gradient(transparent 58%,var(--night-800)),linear-gradient(90deg,#060c19e6,transparent 95%),url('/art/shop.webp') 62% center/cover;min-height:510px}
+  .hero .wrap {padding-block:50px 30px}
+  .hero h1 {font-size:76px}
+  .hero .letter {font-size:17px;text-shadow:0 1px 5px #000}
+  .light-link {margin-left:16px}
+  #pictures {grid-template-columns:1fr;gap:32px}
+  .invitation {font-size:18px;margin:64px 0}
+}

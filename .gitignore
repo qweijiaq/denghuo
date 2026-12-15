@@ -1,0 +1,42 @@
+# Dependencies, builds and release bundles
+node_modules/
+dist/
+release/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Standalone film project and local screenshots
+/film/
+/previews/
+__pycache__/
+
+# Runtime configuration and credentials
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Reader archives, SQLite databases and backups
+灯火-*.json
+.denghuo/
+backups/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.bak
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

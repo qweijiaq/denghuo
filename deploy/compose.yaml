@@ -1,0 +1,28 @@
+name: denghuo
+services:
+  denghuo:
+    image: "denghuo:${DENGHUO_TAG:?missing image tag}"
+    restart: unless-stopped
+    init: true
+    env_file: ./runtime.env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:4174:4174"
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4174/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  data:
+    name: denghuo_data

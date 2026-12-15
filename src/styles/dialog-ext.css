@@ -1,0 +1,18 @@
+/* ————— 扩展：作品卡（书单标记 · 创作背景 · 影视改编） ————— */
+.wd-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 18px; }
+.wd-mark {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 42px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: 2px;
+  color: var(--paper-dim); font-size: 13px; line-height: 1.3; letter-spacing: .06em; white-space: nowrap;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+}
+.wd-mark > .od-icon { --od-icon-size: 16px; flex: none; }
+@media (hover: hover) { .wd-mark:hover { border-color: var(--lamp); color: var(--lamp-soft); } }
+.wd-mark[aria-pressed="true"] { background: var(--lamp); border-color: var(--lamp); color: var(--lamp-ink); font-weight: 700; }
+.wd-mark-status { margin: 0; font-size: 12px; line-height: 1.7; color: var(--success); min-height: 1.7em; }
+.wd-extra { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.wd-extra-text { font-size: 14px; line-height: 1.9; color: var(--paper-dim); overflow-wrap: anywhere; }
+.wd-screen { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.wd-screen li { position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.8; color: var(--paper-dim); overflow-wrap: anywhere; }
+.wd-screen li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 4px; height: 4px; border-radius: 50%; background: var(--lamp); }

@@ -1,0 +1,41 @@
+.reader-tools,#gate,.choice-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.reader-tools{margin:18px 0 30px}
+.reader-tools button,#archive button:not(.btn),#saveImage,.share-work,.withdraw{
+  padding:10px 15px;min-height:44px;background:var(--panel-2);color:var(--paper);border:0;border-radius:4px;font:14px var(--sans)
+}
+.reader-tools button:hover,#archive button:hover,#saveImage:hover,.share-work:hover,.withdraw:hover{background:#30425a;color:#fff}
+.reader-tools button[aria-expanded=true],.reader-tools button[aria-pressed=true]{color:var(--lamp-soft);background:#2b3b51}
+#archive,#album{margin:28px 0 60px}
+#archive h3,#album h3{font:600 26px/1.5 var(--serif)}
+#archive p,#album p,#publicStats,#reviewStatus{font:15px/1.9 var(--sans);color:var(--paper-dim);margin:12px 0 18px}
+#archive textarea,#gate input,.choice-line input{padding:12px 14px;border:none;border-radius:4px;background:var(--panel-2);font-size:16px;min-width:0}
+#archive textarea{display:block;width:100%;margin:18px 0 10px}
+#archive #restore{margin-left:12px;color:#ffceae}
+#album canvas{display:block;max-width:min(100%,450px);height:auto;margin:16px auto}
+.choice{margin:20px 0}
+.choice label{display:block;margin:0 0 7px;font-size:15px}
+.choice-line>.picker,#reviewBook{width:min(100%,280px)}
+.choice-line>.picker{min-width:0}
+.choice-line>input{flex:1 1 280px}
+#gate{margin-top:32px}
+#gate input{width:min(100%,420px)}
+#rows button{display:block;text-align:left;padding:16px;width:100%;margin-top:6px;border-radius:4px;overflow-wrap:anywhere}
+#rows button:hover,#rows button[aria-pressed=true]{background:var(--panel-2)}
+#rows span,#rows small{color:var(--paper-dim);font-size:14px;margin-right:24px}
+#rows small{margin-left:16px}
+#rows p{white-space:pre-wrap;margin-top:10px}
+#wdMarkStatus{overflow-wrap:anywhere}
+@media(max-width:680px){
+  .choice-line>.picker{width:100%}
+  #rows small{margin:8px 0;display:block}
+  .reader-tools{gap:8px}
+}
+#transfer{margin:28px 0 60px;max-width:640px}
+#transfer h3{font:600 26px/1.5 var(--serif)}
+#transfer p{font:15px/1.9 var(--sans);color:var(--paper-dim);margin:12px 0 18px}
+#transfer button{padding:10px 15px;min-height:44px;background:var(--panel-2);color:var(--paper);border:0;border-radius:4px;font:14px var(--sans)}
+#transfer button:hover:enabled{background:#30425a}
+#ticket output{display:block;user-select:all;color:var(--lamp-soft);font:18px/1.8 monospace;margin:12px 0}
+.reader-tools button:disabled,#transfer button:disabled,#album button:disabled,#archive button:disabled{background:#303744;color:#b2b8c1;box-shadow:none;cursor:default}
+@media(max-width:400px){.reader-tools button{padding-inline:9px}}
+#mailDue{display:block;margin:40px auto 0;padding:16px;font:18px/1.7 var(--serif);color:var(--lamp-soft);background:var(--panel-2);border-radius:4px}

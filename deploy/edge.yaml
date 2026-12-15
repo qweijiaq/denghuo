@@ -1,0 +1,9 @@
+services:
+  denghuo:
+    networks: [edge]
+    environment:
+      TRUSTED_PROXY_HOST: "${DENGHUO_PROXY_HOST:?missing Caddy container name}"
+networks:
+  edge:
+    external: true
+    name: "${DENGHUO_EDGE_NETWORK:?missing edge network}"
